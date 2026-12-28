@@ -1,5 +1,7 @@
 # Ledger Engine | 1.1.0
 
+[Explore the read-only demo](https://armaan-tayal.github.io/ledger-engine/) · [Verification runs](https://github.com/armaan-tayal/ledger-engine/actions/workflows/verify.yml) · [Local walkthrough](Demo-and-Interview-Guide.md)
+
 An INR payments simulator that records double-entry transfers, handles duplicate requests, routes unusual payments for review and reconciles simulated payouts. The same React interface supports an authenticated local lab and a separate read-only portfolio build.
 
 ## Architecture
@@ -33,7 +35,7 @@ Serve **only** the generated `portfolio/` folder on a static host. Do not deploy
 
 Start with **Demo-and-Interview-Guide.md** for macOS instructions, a browser walkthrough, benchmark interpretation and interview questions. After npm start, visit http://127.0.0.1:3000 and use the temporary local role token. The printed pbcopy command copies the admin role on macOS. Use npm run e2e after installing Chromium with npx playwright install chromium. Use npm run benchmark and npm run evaluate for separate performance and synthetic anomaly reports.
 
-A local INR payments sandbox built with NestJS, TypeScript and PostgreSQL 17. No real money, external provider or public deployment. Do not expose this server or its local database.
+The public GitHub Pages site serves only the static snapshot from the separate `gh-pages` branch. The write-enabled NestJS simulator and PostgreSQL 17 database are local only. Do not expose them to the internet. No real money or external provider is involved.
 
 ## Provider and risk lab
 
