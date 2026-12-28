@@ -1,0 +1,498 @@
+.previewStage {
+  background: radial-gradient(ellipse at 50% 30%, #223d5b, #060f1e 75%);
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+}
+.previewStage [role="group"] {
+  background: #ffffff18;
+  border: 1px solid #ffffff36;
+  border-radius: 32px;
+  padding: 3px;
+}
+.previewStage button {
+  border-radius: 24px;
+  background: none;
+  color: white;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 22px;
+}
+.previewStage button[aria-pressed="true"] {
+  background: white;
+  color: #102035;
+}
+.previewStage iframe {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  border: none;
+}
+.previewStage.phone iframe {
+  width: min(390px, 100%);
+  max-height: 844px;
+  border-radius: 28px;
+  box-shadow:
+    0 0 0 1px #ffffff54,
+    0 12px 55px #0007;
+}
+@media (max-width: 760px) {
+  .previewStage [role="group"] {
+    display: none;
+  }
+  .previewStage {
+    padding: 0;
+  }
+  .previewStage.phone iframe {
+    max-height: none;
+    border-radius: 0;
+    width: 100%;
+  }
+}
+.morePages,
+.shell .pagesToggle {
+  display: none;
+}
+.shell {
+  --muted: #d0e1f5;
+  --edge: #e2f1ff38;
+  --surface: linear-gradient(135deg, #bbddff25, transparent 60%), #061d39a3;
+  color: white;
+  background:
+    linear-gradient(105deg, #001329c9, #01132b59),
+    linear-gradient(0deg, #00152955, #00152933);
+  margin: 0;
+  min-height: 100svh;
+  border-radius: 0;
+  overflow: visible;
+  backdrop-filter: none;
+}
+.shell aside,
+.shell main > section,
+.shell .stats article,
+.shell dialog,
+.morePages {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  box-shadow:
+    inset 0 1px 0 #ffffff24,
+    0 12px 32px #00102725;
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+}
+.shell aside {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  margin: 20px 0 20px 18px;
+  padding: 26px 12px;
+  border-radius: 26px;
+  min-height: calc(100svh - 40px);
+}
+.shell aside button,
+.shell button.link,
+.shell .brand,
+.shell .wordmark {
+  color: white;
+}
+.shell .brand {
+  justify-content: center;
+}
+.shell aside nav button {
+  padding: 12px;
+  min-height: 46px;
+  font-weight: 500;
+}
+.shell aside nav button.active,
+.shell main button:not(.link):not(.secondary):not(.case button:last-child) {
+  color: #071d37;
+  background: #f6faff;
+}
+.shell nav b {
+  background: #ffdbbd;
+  color: #122641;
+  border-radius: 100%;
+  padding: 1px 7px;
+}
+.shell aside button:not(.brand):hover {
+  background: #ffffff26;
+}
+.shell aside footer button {
+  font-size: 13px;
+}
+.shell main {
+  padding: clamp(30px, 4vw, 70px);
+  max-width: 1400px;
+}
+.shell small,
+.shell main p,
+.shell label {
+  color: var(--muted);
+}
+.shell small {
+  font-size: 11px;
+  letter-spacing: 0.09em;
+}
+.shell main > header small {
+  color: #ffddbf;
+}
+.shell main > header h1 {
+  font-size: clamp(44px, 5vw, 72px);
+  line-height: 1.12;
+}
+.shell .updated {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  margin: 14px 0 26px;
+}
+.updated svg {
+  width: 14px;
+}
+.shell main h2 {
+  font-size: clamp(24px, 2vw, 32px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.shell section,
+.shell article,
+.shell dialog {
+  padding: clamp(18px, 2vw, 32px);
+  overflow-wrap: anywhere;
+}
+.shell .stats article {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.shell .stats strong {
+  font-weight: 520;
+  font-size: clamp(21px, 2vw, 32px);
+}
+.shell .stats article:first-child {
+  background: linear-gradient(125deg, #ffe7cf, #f4c6ae);
+  color: #101e37;
+}
+.shell .stats article:first-child :is(small, strong) {
+  color: inherit;
+}
+.shell main button,
+.shell input,
+.shell select {
+  min-height: 44px;
+  font-weight: 500;
+}
+.shell input,
+.shell select,
+.shell .secondary,
+.shell section article {
+  background: #00132d59;
+  border: 1px solid var(--edge);
+  color: white;
+}
+.shell input::placeholder {
+  color: #c0d1e5;
+}
+.shell option {
+  color: #0e2438;
+  background: white;
+}
+.shell input:focus-visible,
+.shell select:focus-visible,
+.shell button:focus-visible {
+  outline: 2px solid #ffdcba;
+}
+.shell form {
+  margin-top: 22px;
+}
+.shell form button {
+  padding-inline: 22px;
+}
+.shell label {
+  font-size: 13px;
+  font-weight: 500;
+}
+.shell form input,
+.shell select {
+  font-size: 16px;
+}
+.shell .scroll {
+  margin-top: 14px;
+}
+.shell table {
+  margin-top: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.shell td,
+.shell th {
+  padding: 14px 8px;
+  border-bottom: 1px solid #ffffff23;
+}
+.shell th {
+  background: none;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 500;
+}
+.shell td:is([data-label="Amount"], [data-label="Available balance"]) {
+  text-align: right;
+  white-space: nowrap;
+}
+.shell .pill,
+.shell .score {
+  display: inline-block;
+  border-radius: 20px;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  padding: 4px 9px;
+}
+.shell .score {
+  background: #ffddbf;
+  color: #20283d;
+  margin-right: 4px;
+}
+.shell .case button:last-child {
+  background: #641e29a8;
+  border: 1px solid #ffc7c766;
+}
+.shell .case strong {
+  font-weight: 550;
+  font-size: 16px;
+}
+.shell .case p {
+  margin: 12px 0 18px;
+}
+.shell .case:last-of-type {
+  margin-bottom: 30px;
+}
+.shell button.link {
+  color: #ffdfc3;
+  font-family: var(--body);
+  text-underline-offset: 4px;
+  min-height: 32px;
+}
+.shell dialog[open] {
+  background: #0b2543;
+  color: white;
+  margin: auto;
+  inset: 0;
+  max-height: 88dvh;
+}
+.shell dialog::backdrop {
+  background: #000c20aa;
+  backdrop-filter: blur(8px);
+}
+.shell dialog h2 {
+  text-transform: capitalize;
+}
+.shell dialog .secondary {
+  margin: 0;
+}
+.shell .notice {
+  background: #d4f5ed;
+  color: #073e38;
+}
+@media (max-width: 760px) {
+  .morePages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-evenly;
+    margin-top: 16px;
+    border-radius: 22px;
+    padding: 8px;
+    background: #00183391;
+    border: 1px solid #ffffff33;
+  }
+  .morePages button {
+    flex-direction: column;
+    min-height: 58px;
+    font-size: 12px;
+    color: #f1f6ff;
+  }
+  .shell {
+    margin: 0;
+    padding: 14px;
+    min-height: 100svh;
+  }
+  .shell aside {
+    position: relative;
+    top: auto;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 0;
+    margin: 0;
+    padding: 7px 8px 7px 16px;
+    border-radius: 30px;
+    z-index: 2;
+  }
+  .shell aside .brand {
+    margin: 0;
+    min-height: 44px;
+  }
+  .shell .pagesToggle {
+    display: flex;
+    min-height: 44px;
+    padding: 0 14px;
+    background: #ffffff21;
+    font-size: 14px;
+  }
+  .shell aside:not(.expanded) :is(nav, footer) {
+    display: none;
+  }
+  .shell aside nav,
+  .shell aside footer {
+    width: 100%;
+    position: static;
+    margin: 8px 0 0;
+  }
+  .shell aside nav {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  .shell aside nav button,
+  .shell aside footer button {
+    font-size: 13px;
+    gap: 6px;
+    padding: 10px 8px;
+  }
+  .shell aside footer button {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .shell main {
+    padding: 26px 0 16px;
+  }
+  .shell main > header {
+    padding: 0 5px;
+    flex-wrap: nowrap;
+  }
+  .shell main > header h1 {
+    font-size: clamp(32px, 9.3vw, 48px);
+  }
+  .shell main > header .secondary {
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+    width: 44px;
+    flex: none;
+  }
+  .shell .updated {
+    margin: 12px 5px 22px;
+  }
+  .shell main > section {
+    padding: 18px 16px;
+    margin-bottom: 16px;
+  }
+  .shell .stats {
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .shell .stats article {
+    margin: 0;
+    padding: 16px 13px;
+    border-radius: 20px;
+  }
+  .shell .stats article small {
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+  .shell .stats strong {
+    font-size: clamp(18px, 5vw, 25px);
+  }
+  .shell form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 10px;
+  }
+  .shell form label {
+    min-width: 0;
+  }
+  .shell form label:only-of-type,
+  .shell form label:nth-of-type(odd):last-of-type,
+  .shell form button,
+  .shell form + button {
+    grid-column: 1/-1;
+    width: 100%;
+  }
+  .shell input,
+  .shell select {
+    font-size: 16px;
+    min-height: 46px;
+    padding: 10px;
+  }
+  .shell section article {
+    padding: 14px;
+    border-radius: 18px;
+  }
+  .shell article h2 {
+    font: 500 17px/1.4 var(--body);
+  }
+  .shell table,
+  .shell tbody,
+  .shell tr {
+    display: block;
+  }
+  .shell thead {
+    position: absolute;
+    clip-path: inset(50%);
+    height: 1px;
+    width: 1px;
+    overflow: hidden;
+  }
+  .shell tr {
+    padding: 12px 0;
+    border-top: 1px solid #ffffff35;
+  }
+  .shell tr:last-child {
+    padding-bottom: 0;
+  }
+  .shell table tr td {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+    border: 0;
+    padding: 5px 0;
+    white-space: normal;
+  }
+  .shell td:before {
+    content: attr(data-label);
+    font-size: 12px;
+    color: var(--muted);
+    flex-shrink: 0;
+  }
+  .cellValue {
+    min-width: 0;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+  .shell .case button {
+    margin-right: 5px;
+  }
+  .shell dialog {
+    padding: 18px;
+  }
+}
+@media (max-width: 359px) {
+  .shell aside nav,
+  .shell form {
+    grid-template-columns: 1fr;
+  }
+  .shell .stats article {
+    padding: 12px 9px;
+  }
+  .shell .brand .wordmark {
+    font-size: 10px;
+  }
+}

@@ -1,0 +1,33 @@
+name: Ledger verification
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: ledger
+          POSTGRES_PASSWORD: local_only
+          POSTGRES_DB: ledger
+        ports: ['55432:5432']
+        options: --health-cmd "pg_isready -U ledger" --health-interval 5s --health-timeout 3s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run migrate
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - run: npm run portfolio
+      - run: npm run portfolio:test
+      - run: npm run evaluate
+      - run: npm run benchmark

@@ -1,0 +1,44 @@
+{
+  "name": "ledger-engine",
+  "version": "1.1.0",
+  "private": true,
+  "scripts": {
+    "portfolio": "tsx test/snapshot.ts && npm run portfolio:build",
+    "portfolio:build": "vite build web --mode portfolio --base=./ --outDir ../portfolio --emptyOutDir",
+    "portfolio:test": "tsx test/portfolio.ts",
+    "build": "tsc && vite build web --outDir ../dist/web --emptyOutDir",
+    "e2e": "tsx test/browser.ts",
+    "benchmark": "tsx test/bench.ts",
+    "evaluate": "tsx src/risk.ts",
+    "start": "tsx src/main.ts",
+    "migrate": "tsx src/migrate.ts",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/google-sans": "^6.0.1",
+    "@fontsource-variable/playfair-display": "^6.0.1",
+    "@nestjs/common": "^11",
+    "@nestjs/core": "^11",
+    "@nestjs/platform-express": "^11",
+    "express": "^5.3.0",
+    "lucide-react": "^1.96.0",
+    "pg": "^8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "reflect-metadata": "^0.2",
+    "rxjs": "^7",
+    "zod": "^4"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22",
+    "@types/pg": "^8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3",
+    "tsx": "^4",
+    "typescript": "^5.9",
+    "vite": "^7.3.8"
+  }
+}

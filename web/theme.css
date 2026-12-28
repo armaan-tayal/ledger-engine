@@ -1,0 +1,238 @@
+.shell aside .modeSwitch {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--edge);
+  border-radius: 50%;
+  background: #ffffff16;
+  color: inherit;
+  align-self: center;
+  margin: 0 auto 22px;
+}
+@media (min-width: 761px) {
+  .shell aside .brand {
+    margin-bottom: 18px;
+  }
+  .shell aside .modeSwitch {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    padding: 0 13px;
+    border-radius: 24px;
+  }
+  .shell aside .modeSwitch:after {
+    content: "Light theme";
+  }
+  html[data-theme="light"] .shell .modeSwitch:after {
+    content: "Dark theme";
+  }
+}
+@media (max-width: 760px) {
+  .shell aside .modeSwitch {
+    margin: 0 8px 0 auto;
+  }
+  .landing .tools {
+    gap: 6px;
+  }
+}
+@media (min-width: 390px) and (max-width: 409px) {
+  .landing .topline > .wordmark {
+    font-size: 10px;
+    gap: 5px;
+    letter-spacing: 0.04em;
+  }
+}
+@media (max-width: 389px) {
+  .landing .topline > .wordmark {
+    font-size: 0;
+    gap: 0;
+  }
+  .landing .topline > .wordmark svg {
+    width: 30px;
+  }
+}
+@media (max-width: 365px) {
+  .shell .brand .wordmark {
+    font-size: 0;
+    gap: 0;
+  }
+}
+@media (min-width: 941px) and (max-width: 1160px) {
+  .landing .topline {
+    gap: 6px;
+  }
+  .landing .tools {
+    gap: 6px;
+  }
+  .landing .pills button {
+    padding-inline: 10px;
+  }
+  .landing .topline .wordmark {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+  .landing .tools .capsule {
+    padding-left: 14px;
+    gap: 8px;
+  }
+}
+html[data-theme="light"] {
+  --navy: #0c2542;
+  --slate: #324d67;
+  --ice: linear-gradient(135deg, #ffffffca, #f2f9ff94);
+  background-color: #e9f3fa;
+}
+[data-theme="light"] :is(.landing, .shell) {
+  color: var(--navy);
+  background: linear-gradient(108deg, #f8fbfff2, #eff7ffd4 48%, #fdf2e8a6);
+  --edge: #ffffffcc;
+  --surface: var(--ice);
+  --muted: var(--slate);
+}
+[data-theme="light"] .intro:before {
+  background: radial-gradient(ellipse, #ffffff8c, transparent 75%);
+}
+[data-theme="light"] .intro h1 span {
+  color: #305d8d;
+}
+[data-theme="light"] .intro p,
+[data-theme="light"] .landing .rail .lab svg {
+  color: var(--slate);
+}
+[data-theme="light"] .eyebrow i {
+  background: #34527088;
+}
+[data-theme="light"] .landing .eyebrow svg {
+  color: #006756;
+}
+[data-theme="light"] .platinum {
+  color: white;
+}
+[data-theme="light"]
+  .landing
+  :is(.glass, .rail, .pills, .deckActions, .morePages),
+[data-theme="light"] .landing .dock > * {
+  background: var(--ice);
+  color: var(--navy);
+  border: 1px solid #ffffffc9;
+  text-shadow: none;
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow:
+    inset 0 1px 2px white,
+    0 10px 28px #16345215;
+}
+[data-theme="light"]
+  .landing
+  :is(.pills .selected, .rail .dark, .tools .capsule, .actions .capsule),
+[data-theme="light"] .shell aside nav button.active,
+[data-theme="light"]
+  .shell
+  main
+  button:not(.link):not(.secondary):not(.case button:last-child) {
+  background: var(--navy);
+  color: white;
+}
+[data-theme="light"] .tools .capsule .orb {
+  background: white;
+  color: var(--navy);
+}
+[data-theme="light"] .landing .actions .play .orb {
+  background: #fff8;
+  border-color: white;
+}
+[data-theme="light"] .landing .dock .art {
+  background: linear-gradient(145deg, #bbd8f6, #fff0e3);
+  color: var(--navy);
+}
+[data-theme="light"]
+  .dock
+  :is(.metrics button, .slider .orb, .riskbox .orb, .story > button),
+[data-theme="light"] .morePages button {
+  color: var(--navy);
+}
+[data-theme="light"]
+  .dock
+  :is(.story small, .art small, .metrics span, .riskbox > span:last-child) {
+  color: var(--slate);
+}
+[data-theme="light"]
+  .dock
+  :is(.riskbox > span:last-child, .metrics button + button),
+[data-theme="light"] .rail .lab {
+  border-color: #16365233;
+}
+[data-theme="light"] .dock :is(.slider .orb, .riskbox .orb),
+[data-theme="light"] .deckActions button:hover {
+  background: #183e6812;
+}
+[data-theme="light"] .dock .slider i {
+  background: #17385d45;
+}
+[data-theme="light"] .dock .slider .current {
+  background: var(--navy);
+}
+[data-theme="light"] .dock .metrics button:hover svg {
+  color: #25619a;
+}
+[data-theme="light"]
+  .shell
+  :is(
+    aside button,
+    .brand,
+    .wordmark,
+    main > header small,
+    th,
+    button.link,
+    dialog
+  ) {
+  color: var(--navy);
+}
+[data-theme="light"]
+  .shell
+  :is(.modeSwitch, .pagesToggle, input, select, .secondary, section article) {
+  background: #ffffffa8;
+  border-color: #23496c33;
+  color: var(--navy);
+}
+[data-theme="light"] .shell input::placeholder {
+  color: #4a6178;
+}
+[data-theme="light"] .shell :is(td, th, tr) {
+  border-color: #1a41652b;
+}
+[data-theme="light"] .shell dialog[open] {
+  background: #f5f9ff;
+}
+[data-theme="light"] .shell .case button:last-child {
+  background: #993943;
+  color: white;
+}
+[data-theme="light"] .shell :focus-visible {
+  outline-color: #23588f !important;
+}
+[data-theme="light"] .previewStage {
+  background: linear-gradient(120deg, #e7f2ff, #fff5eb);
+}
+[data-theme="light"] .previewStage [role="group"] {
+  background: #fff9;
+}
+[data-theme="light"] .previewStage button {
+  color: var(--navy);
+}
+[data-theme="light"] .previewStage button[aria-pressed="true"] {
+  background: var(--navy);
+  color: white;
+}
+[data-theme="light"] .previewStage.phone iframe {
+  box-shadow: 0 14px 60px #16365630;
+}
+@media (prefers-reduced-transparency: reduce) {
+  [data-theme="light"] .landing .dock > *,
+  [data-theme="light"] .shell main > section {
+    background: #f4f9ff;
+  }
+}
