@@ -43,9 +43,24 @@ async function suite() {
         .first()
         .fill(value);
     await p.goto(await app.getUrl());
+    const checkBrand = async () => {
+      const brands = p.locator(".wordmark");
+      await brands.first().waitFor();
+      assert.ok(
+        await brands.evaluateAll((nodes) =>
+          nodes.every((node) =>
+            getComputedStyle(node).fontFamily.startsWith(
+              '"Nunito Variable"',
+            ),
+          ),
+        ),
+      );
+    };
+    await checkBrand();
     await p.getByPlaceholder("Role token").fill(keys.admin);
     await button("Open console");
     await see("Explore ledger");
+    await checkBrand();
     await button("Switch to light theme");
     assert.equal(await p.evaluate(() => location.hash), "#light");
     await p.reload();
@@ -115,6 +130,7 @@ async function suite() {
         );
       });
       await button("Next account");
+      await checkBrand();
       const fonts = await p.evaluate(() =>
         [
           ".intro h1",
@@ -202,6 +218,7 @@ async function suite() {
           await button("Switch to light theme");
         }
         await p.evaluate(() => document.fonts.ready);
+        await checkBrand();
         assert.ok(
           await p.evaluate(
             () => document.documentElement.scrollWidth <= innerWidth,

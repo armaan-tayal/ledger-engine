@@ -25,6 +25,7 @@ import {
   EyeOff,
 } from "lucide-react";
 import "@fontsource-variable/google-sans";
+import "@fontsource-variable/nunito";
 import "@fontsource-variable/playfair-display";
 import "@fontsource-variable/playfair-display/wght-italic.css";
 import "./home.css";

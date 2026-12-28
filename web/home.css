@@ -28,13 +28,14 @@ button:active:not(:disabled) {
   transform: scale(0.97);
 }
 .wordmark {
+  font-family: "Nunito Variable", var(--body);
   display: inline-flex;
   align-items: center;
   gap: 13px;
   color: inherit;
   font-size: var(--xs);
-  font-weight: 680;
-  letter-spacing: 0.225em;
+  font-weight: 780;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   white-space: nowrap;
 }
