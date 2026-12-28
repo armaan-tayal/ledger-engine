@@ -3,6 +3,7 @@
   "version": "1.1.0",
   "private": true,
   "scripts": {
+    "railway:build": "tsc -p tsconfig.railway.json",
     "vercel:build": "vite build web --mode hosted --outDir ../dist/frontend --emptyOutDir",
     "vercel:test": "tsx test/frontend.ts",
     "recruiter:build": "tsc && vite build web --mode recruiter --base=./ --outDir ../dist/recruiter --emptyOutDir",
