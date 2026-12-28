@@ -18,7 +18,7 @@ export default ({ mode }) => ({
         ]
       : [],
   define: {
-    __RECRUITER__: mode === "recruiter",
+    __RECRUITER__: mode === "recruiter" || mode === "hosted",
     __READ_ONLY__: mode === "portfolio",
     __SHOWCASE__:
       mode === "portfolio"
