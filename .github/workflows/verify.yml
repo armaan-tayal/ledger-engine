@@ -25,7 +25,13 @@ jobs:
       - run: npm run build
       - run: npm run migrate
       - run: npm test
-      - run: npx playwright install --with-deps chromium
+      - name: Select browser for end-to-end checks
+        run: |
+          if command -v google-chrome >/dev/null; then
+            echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
+          else
+            npx playwright install --with-deps chromium --only-shell
+          fi
       - run: npm run e2e
       - run: npm run portfolio
       - run: npm run portfolio:test
