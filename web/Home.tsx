@@ -31,6 +31,7 @@ import "./home.css";
 import "./polish.css";
 import "./glass.css";
 import { Theme } from "./Theme";
+declare const __RECRUITER__: boolean;
 type Row = Record<string, any>;
 type Props = {
   overview: Row;
@@ -336,9 +337,19 @@ export function HomePage({
             <span>Motion.</span>
           </h1>
           <p>
-            Track every transfer, reconcile payouts
-            <br />
-            and review risk in one workspace.
+            {__RECRUITER__ ? (
+              <>
+                Your own simulated wallets. No real money.
+                <br />
+                Resets on reload or after 30 minutes.
+              </>
+            ) : (
+              <>
+                Track every transfer, reconcile payouts
+                <br />
+                and review risk in one workspace.
+              </>
+            )}
           </p>
           <div className="actions">
             <button className="capsule dark" onClick={() => go(0)}>

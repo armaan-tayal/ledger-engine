@@ -51,7 +51,11 @@ async function lockFunds(
   if (BigInt(balance.balancePaise) < BigInt(amountPaise))
     throw new UnprocessableEntityException("Insufficient funds");
 }
-export async function appFor(db: Pool, keys: Keys) {
+export async function appFor(
+  db: Pool,
+  keys: Keys,
+  isolation?: express.RequestHandler,
+) {
   @Controller("api/v1")
   class Api {
     @Allow("operator", "reviewer", "auditor")
@@ -422,7 +426,8 @@ export async function appFor(db: Pool, keys: Keys) {
   @Module({ controllers: [Api, Operations] })
   class App {}
   const app = await NestFactory.create(App, { logger: false });
-  protect(app, db, keys);
+  if (isolation) app.use(isolation);
+  protect(app, db, keys, !!isolation);
   app.use(express.static("dist/web"));
   return app;
 }

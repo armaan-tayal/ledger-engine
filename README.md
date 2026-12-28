@@ -1,8 +1,10 @@
 # Ledger Engine | 1.1.0
 
-[Explore the read-only demo](https://armaan-tayal.github.io/ledger-engine/) · [Verification runs](https://github.com/armaan-tayal/ledger-engine/actions/workflows/verify.yml) · [Local walkthrough](Demo-and-Interview-Guide.md)
+[Try the interactive sandbox](https://ledger-engine-demo.pplx.app) · [Read-only snapshot](https://armaan-tayal.github.io/ledger-engine/) · [Verification runs](https://github.com/armaan-tayal/ledger-engine/actions/workflows/verify.yml) · [Local walkthrough](Demo-and-Interview-Guide.md)
 
-An INR payments simulator that records double-entry transfers, handles duplicate requests, routes unusual payments for review and reconciles simulated payouts. The same React interface supports an authenticated local lab and a separate read-only portfolio build.
+An INR payments simulator that records double-entry transfers, handles duplicate requests, routes unusual payments for review and reconciles simulated payouts. The same React interface supports an authenticated local lab, an isolated interactive sandbox and a read-only portfolio build.
+
+**Try it in one minute:** Choose New transfer, send the default ₹100, then open the newest posting to inspect the debit and credit. Open Risk review to decide a seeded case. Reload to start over with fresh simulated funds.
 
 ## Architecture
 
@@ -21,6 +23,12 @@ flowchart LR
 ```
 
 ## Recruiter demo
+
+There are two separate builds. GitHub Pages is read-only. The interactive deployment runs the NestJS API and PostgreSQL via PGlite in server memory. Every page load starts a new 30-minute session with six fictional wallets in its own schema. The session identifier lives only in the tab. No real payments, login, or external payment provider are involved. Use fictional account names only.
+
+Run `npm run recruiter:build`, then `npm run recruiter:test` to exercise two isolated sessions, including concurrent retries, a refund, approvals and payout reconciliation. The hosted build serves `dist/recruiter/` with the host's API proxy replacing the port marker; run the compiled API with `npm run recruiter:start` on port 5055. Do not publish the local admin server. The interactive build is temporary demo infrastructure, not durable storage. A single server serializes database transactions; active sessions, new sessions and requests are capped.
+
+### Read-only build
 
 The portfolio build creates an isolated PostgreSQL schema, seeds fictional wallets through the local API, exercises 100 retries, exports only synthetic results and removes the schema. The published files need no database, identity provider or running server. The failure lab shows the recorded retry result rather than accepting payments.
 

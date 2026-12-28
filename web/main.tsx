@@ -27,8 +27,10 @@ const preview = document.querySelector<HTMLMetaElement>(
 type Row = Record<string, any>;
 declare const __SHOWCASE__: Row | null;
 declare const __READ_ONLY__: boolean;
+declare const __RECRUITER__: boolean;
+let session = "";
 const snapshot = __SHOWCASE__;
-const demo = !!preview || !!snapshot;
+const demo = __RECRUITER__ || !!preview || !!snapshot;
 const tabs = [
   "Ledger",
   "Accounts",
@@ -90,7 +92,9 @@ function App() {
     const r = await fetch((preview || "") + "/api/v1/" + path, {
       method: body ? method : "GET",
       headers: {
-        Authorization: "Bearer " + (preview ? "sandbox-demo" : token),
+        ...(__RECRUITER__
+          ? { "X-Demo-Session": session }
+          : { Authorization: "Bearer " + (preview ? "sandbox-demo" : token) }),
         "Content-Type": "application/json",
         ...(k ? { "Idempotency-Key": k } : {}),
       },
@@ -140,6 +144,16 @@ function App() {
   React.useEffect(() => {
     if (demo)
       run(async () => {
+        if (__RECRUITER__) {
+          const response = await fetch((preview || "") + "/api/v1/session", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: "{}",
+          });
+          if (!response.ok)
+            throw Error("The demo is busy. Please retry in a moment.");
+          session = (await response.json()).session;
+        }
         await load(7);
         setRole(snapshot ? "visitor" : "admin");
       });
@@ -693,7 +707,9 @@ function App() {
                       },
                       key,
                     );
-                    return "Queued. Refresh after five seconds.";
+                    return __RECRUITER__
+                      ? "Queued. Select Process queue now to simulate settlement."
+                      : "Queued. Refresh after five seconds.";
                   },
                 )}
                 <button
@@ -867,6 +883,7 @@ function PreviewStage() {
   );
 }
 const showStage =
+  !__RECRUITER__ &&
   !snapshot &&
   preview &&
   window.innerWidth > 760 &&

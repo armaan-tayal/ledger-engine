@@ -3,6 +3,9 @@
   "version": "1.1.0",
   "private": true,
   "scripts": {
+    "recruiter:build": "tsc && vite build web --mode recruiter --base=./ --outDir ../dist/recruiter --emptyOutDir",
+    "recruiter:start": "node dist/src/recruiter.js",
+    "recruiter:test": "tsx test/recruiter.ts",
     "portfolio": "tsx test/snapshot.ts && npm run portfolio:build",
     "portfolio:build": "vite build web --mode portfolio --base=./ --outDir ../portfolio --emptyOutDir",
     "portfolio:test": "tsx test/portfolio.ts",
@@ -15,6 +18,7 @@
     "test": "tsx --test test/*.test.ts"
   },
   "dependencies": {
+    "@electric-sql/pglite": "^0.6.4",
     "@fontsource-variable/google-sans": "^6.0.1",
     "@fontsource-variable/playfair-display": "^6.0.1",
     "@nestjs/common": "^11",

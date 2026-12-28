@@ -17,13 +17,19 @@ export function issueKeys(): Keys {
     roles.map((role) => [role, randomBytes(32).toString("hex")]),
   ) as Keys;
 }
-const context = new AsyncLocalStorage<Role>();
+const context = new AsyncLocalStorage<Role | "recruiter">();
 export const actor = () => context.getStore();
 const permissions = Symbol("permissions");
 export const Allow = (...allowed: Role[]) => SetMetadata(permissions, allowed);
-export function protect(app: INestApplication, db: Pool, keys: Keys) {
+export function protect(
+  app: INestApplication,
+  db: Pool,
+  keys: Keys,
+  demo = false,
+) {
   app.use((req: IncomingMessage, res: ServerResponse, next: () => void) => {
     res.setHeader("Cache-Control", "no-store");
+    if (demo) return context.run("recruiter", next);
     const identity = roles.find(
       (role) => req.headers.authorization === "Bearer " + keys[role],
     );
@@ -38,7 +44,12 @@ export function protect(app: INestApplication, db: Pool, keys: Keys) {
         permissions,
         ctx.getHandler(),
       );
-      if (allowed && (who === "admin" || allowed.includes(who))) return true;
+      if (
+        allowed &&
+        (who === "admin" ||
+          (who === "recruiter" ? allowed.length > 0 : allowed.includes(who)))
+      )
+        return true;
       await db.query(
         "INSERT INTO operator_events(actor,action,subject) VALUES ($1,'DENIED',$2)",
         [who, ctx.getHandler().name],

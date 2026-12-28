@@ -35,5 +35,7 @@ jobs:
       - run: npm run e2e
       - run: npm run portfolio
       - run: npm run portfolio:test
+      - run: npm run recruiter:build
+      - run: npm run recruiter:test
       - run: npm run evaluate
       - run: npm run benchmark
