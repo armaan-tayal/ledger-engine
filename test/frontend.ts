@@ -5,14 +5,18 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 
 // Exercise the static build and its configured upstream without a Vercel login.
-async function test() {
+async function test(localOrigin?: string) {
   const cfg = JSON.parse(readFileSync("vercel.json", "utf8"));
   const route = cfg.rewrites[0];
   assert.equal(route.source, "/api/v1/:path*");
+  assert.match(route.destination, /^https:\/\/.+\/api\/v1\/:path\*$/);
+  const destination = localOrigin
+    ? localOrigin + "/api/v1/:path*"
+    : route.destination;
   const proxy = express();
   proxy.use(express.json());
   proxy.use("/api/v1", async (req, res) => {
-    const url = route.destination.replace(":path*", req.path.slice(1));
+    const url = destination.replace(":path*", req.path.slice(1));
     const headers = new Headers({ "Content-Type": "application/json" });
     for (const key of ["x-demo-session", "idempotency-key"]) {
       const v = req.get(key);
@@ -37,7 +41,9 @@ async function test() {
   try {
     const address = server.address();
     assert.ok(address && typeof address === "object");
-    const base = process.env.FRONTEND_URL || "http://127.0.0.1:" + address.port;
+    const base =
+      (!localOrigin && process.env.FRONTEND_URL) ||
+      "http://127.0.0.1:" + address.port;
     const pages = await Promise.all(
       [390, 1440].map(async (width, i) => {
         const p = await browser.newPage({ viewport: { width, height: 900 } });
@@ -45,6 +51,28 @@ async function test() {
         const click = (name: string) =>
           p.getByRole("button", { name, exact: true }).click();
         await p.goto(base);
+        await p.locator(".cardTop .wordmark").first().waitFor();
+        await p.evaluate(() => document.fonts.ready.then(() => true));
+        if (localOrigin)
+          await p.screenshot({
+            path: "dist/ci-screens/home-" + width + ".png",
+            fullPage: true,
+          });
+        assert.ok(
+          await p.evaluate(
+            () =>
+              [...document.fonts].some(
+                (f) => f.family.includes("Nunito") && f.status === "loaded",
+              ) &&
+              Array.from(document.querySelectorAll(".wordmark")).every(
+                (el) =>
+                  getComputedStyle(el).fontFamily.startsWith(
+                    '"Nunito Variable"',
+                  ) && getComputedStyle(el).fontWeight === "780",
+              ),
+          ),
+          "Nunito wordmark missing at " + width,
+        );
         await click("New transfer");
         await p.locator("input[name=amount]").fill(i ? "225" : "100");
         await click("Send transfer");
@@ -76,7 +104,18 @@ async function test() {
     server.close();
   }
 }
-test().catch((e) => {
+async function run() {
+  if (process.env.LOCAL_DEMO !== "1") return test();
+  const { recruiterApp } = await import("../src/recruiter");
+  const { app, close } = await recruiterApp();
+  try {
+    await app.listen(0, "127.0.0.1");
+    await test(await app.getUrl());
+  } finally {
+    await close();
+  }
+}
+run().catch((e) => {
   console.error(e.message);
   process.exitCode = 1;
 });
